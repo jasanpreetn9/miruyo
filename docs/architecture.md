@@ -13,20 +13,20 @@ A tour of the code for contributors. Setup and checks are in [CONTRIBUTING.md](.
 
 ## Code layout
 
-| Where                              | What it is                                                                                                                                                             |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/routes`                       | One folder per page. A page's `+page.svelte` stays thin: it calls `src/lib/page-data` and composes components. `+page.server.ts` files fetch the signed-out first load |
-| `src/routes/layout.css`            | The design tokens (`@theme`: colours, type, spacing) and shared utilities (`btn-ink`, `btn-quiet`, `field-line`, the motion classes)                                   |
-| `src/lib/anilist`                  | The GraphQL client, queries, rate pacing, and adapting AniList's responses                                                                                             |
-| `src/lib/catalog`                  | Pure logic about titles: status verbs, progress and +1 rules, airing, cover colours                                                                                    |
-| `src/lib/page-data`                | Each page's data: what it fetches and how it shapes it, as plain functions with unit tests                                                                             |
-| `src/lib/state`                    | Shared reactive state (`*.svelte.ts`): the session, the list store, toasts, the editor, the clock                                                                      |
-| `src/lib/components`               | Svelte components, by page (`home`, `browse`, `seasonal`, …), and `shared` for those used everywhere                                                                   |
-| `src/lib/server`                   | Server-only code: the signed-out first load                                                                                                                            |
-| `src/lib/browse`, `src/lib/editor` | Browse's URL parameters; the list editor's draft                                                                                                                       |
-| `src/lib/*.ts`                     | App-wide helpers: SEO tags, motion, analytics, storage keys, legal details                                                                                             |
-| `e2e`                              | Playwright tests, one spec per page, with AniList mocked; shared helpers in `e2e/helpers`                                                                              |
-| `e2e-prod`                         | A smoke test of the production build                                                                                                                                   |
+| Where                              | What it is                                                                                                                                                                        |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes`                       | One folder per page. A page's `+page.svelte` stays thin: it calls `src/lib/page-data` and composes components. AniList data loads in the browser only (AniList blocks the server) |
+| `src/routes/layout.css`            | The design tokens (`@theme`: colours, type, spacing) and shared utilities (`btn-ink`, `btn-quiet`, `field-line`, the motion classes)                                              |
+| `src/lib/anilist`                  | The GraphQL client, queries, rate pacing, and adapting AniList's responses                                                                                                        |
+| `src/lib/catalog`                  | Pure logic about titles: status verbs, progress and +1 rules, airing, cover colours                                                                                               |
+| `src/lib/page-data`                | Each page's data: what it fetches and how it shapes it, as plain functions with unit tests                                                                                        |
+| `src/lib/state`                    | Shared reactive state (`*.svelte.ts`): the session, the list store, toasts, the editor, the clock                                                                                 |
+| `src/lib/components`               | Svelte components, by page (`home`, `browse`, `seasonal`, …), and `shared` for those used everywhere                                                                              |
+| `src/lib/server`                   | Server-only code: the sitemap                                                                                                                                                     |
+| `src/lib/browse`, `src/lib/editor` | Browse's URL parameters; the list editor's draft                                                                                                                                  |
+| `src/lib/*.ts`                     | App-wide helpers: SEO tags, motion, analytics, storage keys, legal details                                                                                                        |
+| `e2e`                              | Playwright tests, one spec per page, with AniList mocked; shared helpers in `e2e/helpers`                                                                                         |
+| `e2e-prod`                         | A smoke test of the production build                                                                                                                                              |
 
 Unit tests sit next to the code they test (`foo.ts` and `foo.test.ts`).
 

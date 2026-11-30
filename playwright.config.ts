@@ -10,9 +10,8 @@ export default defineConfig({
 		port: 5180,
 		reuseExistingServer: false,
 		// a dev token in .env would sign every test in: the mocks decide that.
-		// The mocks only reach the browser, so the server leaves AniList alone.
 		// Its own outDir, so it doesn't rewrite a running dev server's env.
-		env: { PUBLIC_DEV_ANILIST_TOKEN: '', SSR_ANILIST: 'off', KIT_OUT_DIR: '.svelte-kit-e2e' }
+		env: { PUBLIC_DEV_ANILIST_TOKEN: '', KIT_OUT_DIR: '.svelte-kit-e2e' }
 	},
 	use: {
 		baseURL: 'http://localhost:5180'

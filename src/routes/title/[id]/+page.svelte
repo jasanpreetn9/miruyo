@@ -25,13 +25,10 @@
 	import { minusOne, plusOne } from '#lib/state/list-actions.ts';
 	import { Resource } from '#lib/state/resource.svelte.ts';
 	import { session } from '#lib/state/session.svelte.ts';
-	import type { PageProps } from './$types';
 
 	// The title page.
 	// The cover colour owns the page — the banner's duotone, the cover's offset
 	// shadow, the score, the progress fill — while the chrome stays constant.
-
-	let { data }: PageProps = $props();
 
 	const id = $derived(Number(page.params.id));
 	const signedIn = $derived(session.authState === 'in');
@@ -77,8 +74,7 @@
 
 	$effect(() => () => detail.reset());
 
-	// the server's signed-out copy (first load only) shows until the browser's own arrives
-	const media = $derived(detail.data ?? (data.media?.id === id ? data.media : null));
+	const media = $derived(detail.data);
 	const content = $derived(
 		media
 			? createDetailContent(media, {
@@ -231,15 +227,7 @@
 </script>
 
 <svelte:head>
-	<!-- the server's search headline (English-first, the next episode) on a first
-	     load, which is what search engines read; the viewer's own title after -->
-	<title
-		>{data.media?.id === id && data.meta?.headline
-			? `${data.meta.headline} · miruyo`
-			: title
-				? `${title.title} · miruyo`
-				: 'miruyo'}</title
-	>
+	<title>{title ? `${title.title} · miruyo` : 'miruyo'}</title>
 </svelte:head>
 
 {#snippet statusPanel(compact: boolean)}

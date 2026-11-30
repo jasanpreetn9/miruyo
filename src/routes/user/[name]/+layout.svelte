@@ -22,15 +22,12 @@
 	// addresses open it). The tabs share one load of the profile (UserPage);
 	// their lists load as a tab needs them.
 
-	let { data, children }: LayoutProps = $props();
+	let { children }: LayoutProps = $props();
 
 	const name = $derived(page.params.name ?? '');
 	const signedIn = $derived(session.authState === 'in');
 
-	const user = new UserPage(
-		() => name,
-		() => data.profile
-	);
+	const user = new UserPage(() => name);
 	setUserPage(user);
 
 	$effect(() => {

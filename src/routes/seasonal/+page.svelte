@@ -25,9 +25,6 @@
 	import { readPref, writePref } from '#lib/state/prefs.ts';
 	import { session } from '#lib/state/session.svelte.ts';
 	import { SEASON_VIEW_STORAGE_KEY } from '#lib/storage-keys.ts';
-	import type { PageProps } from './$types';
-
-	let { data }: PageProps = $props();
 
 	// The season chart (AniChart's layout): everything premiering in a
 	// season, in format sections, plus the leftovers still airing from
@@ -69,12 +66,7 @@
 		if (authSettled) void loadChart();
 	});
 
-	// the server's signed-out chart (first load only: the season's best-known
-	// titles) shows until the browser's own, whole chart arrives
-	const serverChart = $derived(
-		data.chart?.season === season.season && data.chart.year === season.year ? data.chart : null
-	);
-	const chartData = $derived(chart.data ?? serverChart);
+	const chartData = $derived(chart.data);
 	$effect(() => () => chart.reset());
 
 	let sort = $state<ChartSort>('popularity');
@@ -100,8 +92,8 @@
 				})
 			: null
 	);
-	const total = $derived(chart.data?.media.length ?? serverChart?.total ?? 0);
-	const leftoverTotal = $derived(chart.data?.leftovers.length ?? serverChart?.leftoverTotal ?? 0);
+	const total = $derived(chart.data?.media.length ?? 0);
+	const leftoverTotal = $derived(chart.data?.leftovers.length ?? 0);
 
 	/** The season's kanji for the masthead (秋, autumn), as in a Japanese magazine's season issue. */
 	const KANJI: Record<string, string> = {

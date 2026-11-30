@@ -20,7 +20,6 @@ What's planned for the website. What has already shipped is in [CHANGELOG.md](CH
 
 From PageSpeed's mobile report:
 
-- [ ] Server-render the signed-out Home so its first cover is in the HTML.
 - [ ] Self-host the fonts: Google Fonts' CSS blocks rendering for about 0.75s.
 - [ ] Covers are AniList's PNGs (up to 560 KB), which only an image resizer would shrink.
 
@@ -39,7 +38,7 @@ Settled, so they don't get reopened by accident:
 - **For You** is a row on Home with "See all" opening `/for-you`; it has no nav item.
 - **Settings** holds only what changes what miruyo shows, saved to AniList.
 - **Hosting:** Cloudflare Workers (`wrangler.jsonc`, `@sveltejs/adapter-cloudflare`), moved from Vercel in November 2026 after a scraper used up Vercel's free transfer and the site was paused for a month. On Workers, static files are free and unlimited, page renders count toward 100,000 requests a day, and going over stops the site only until the next day. Bot Fight Mode and Cloudflare's AI-crawler rules sit in front. Analytics are Cloudflare Web Analytics, which Cloudflare injects; there's no analytics code in the app.
-- **Server-side rendering** is for the first load of the title page, Seasonal and Schedule. Each has a `+page.server.ts` that fetches the signed-out data (`src/lib/server/public-load.ts`); the browser's own copy (your list state, 18+) replaces it once it loads. Client-side navigation skips the server fetch. The pages are the same for everyone, so Cloudflare's edge cache keeps them for ten minutes (`s-maxage=600`, put there by `src/hooks.server.ts`), and the CSP uses hashes rather than nonces for that reason. Seasonal and Schedule render only their first titles on the server, slimmed to what a card shows, and the browser fills in the rest. `SSR_ANILIST=off` turns the server fetch off (e2e does, since its mocks reach only the browser).
+- **AniList data loads in the browser only.** AniList blocks Cloudflare's IPs, so the Worker never asks it for anything: the server renders each page's shell (its route's title, description and canonical link, from `src/lib/seo.ts` and Seasonal's and Schedule's `+page.ts`), and the page fetches its data once it's in the browser. The title, staff, character and studio pages' `+page.ts` only turn a malformed id into a 404. The sitemap lists the site's own pages; with no server access to AniList there are no title sitemaps.
 
 Still open:
 
