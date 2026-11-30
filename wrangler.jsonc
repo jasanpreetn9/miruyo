@@ -8,5 +8,8 @@
 	"compatibility_date": "2026-11-01",
 	// AniList blocks Cloudflare's IPs, so the Worker never asks it for
 	// anything: every page loads its AniList data in the browser
-	"observability": { "enabled": true }
+	"observability": { "enabled": true },
+	// branch builds upload a Preview (`wrangler preview`), which needs this
+	// block even when it's empty
+	"previews": {}
 }
