@@ -77,15 +77,7 @@
 		if (isAnime && authSettled) void loadWeek();
 	});
 
-	// The server's signed-out week (first load only) shows until the browser's
-	// own arrives. Its week is in UTC, so it can start up to a day off the
-	// viewer's: close enough to fill the page for that moment.
-	const weekData = $derived(
-		week.data ??
-			(data.week && Math.abs(data.week.start - monday.getTime() / 1000) < 86400
-				? data.week.slots
-				: null)
-	);
+	const weekData = $derived(week.data);
 
 	let mineOnly = $state(false);
 	// AniChart's layout: a section per day, today first in this week, and

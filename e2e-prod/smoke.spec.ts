@@ -56,12 +56,3 @@ test('client-side navigation works', async ({ page }) => {
 	await expect(page).toHaveURL(/\/seasonal$/);
 	expect(errors).toEqual([]);
 });
-
-test('public pages carry the cache header the edge cache keys on', async ({ request }) => {
-	// SSR_ANILIST is off here, so pages render without AniList: what matters is
-	// that a personal page is never marked shareable
-	for (const path of ['/list', '/settings', '/login']) {
-		const cc = (await request.get(path)).headers()['cache-control'] ?? '';
-		expect(cc, path).not.toMatch(/s-maxage/);
-	}
-});

@@ -12,10 +12,9 @@ export default defineConfig({
 	webServer: {
 		command: 'npx vite preview --port 5181 --strictPort',
 		port: 5181,
-		reuseExistingServer: false,
-		// the server leaves AniList alone; the browser's AniList requests are
-		// blocked in the tests, so nothing here depends on AniList being up
-		env: { SSR_ANILIST: 'off' }
+		// the browser's AniList requests are blocked in the tests, so nothing
+		// here depends on AniList being up
+		reuseExistingServer: false
 	},
 	use: {
 		baseURL: 'http://localhost:5181'
