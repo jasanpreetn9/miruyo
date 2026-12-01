@@ -13,6 +13,10 @@ updates:
       # svelte-check's peer range stops at TypeScript 6
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # 4.2.0 breaks inline tags onto their own lines, which adds visible
+      # spaces (`<a>\n text\n</a>.`) and fails lint on 44 files
+      - dependency-name: prettier-plugin-svelte
+        versions: ['>=4.2.0']
 
   - package-ecosystem: github-actions
     directory: /
