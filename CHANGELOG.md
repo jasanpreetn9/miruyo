@@ -6,6 +6,7 @@ What changed on the website, newest first. Add a line under **Unreleased** with 
 
 - The site now runs on Cloudflare Workers instead of Vercel. Page counts come from Cloudflare Web Analytics alone, and the Privacy Policy and Cookie Policy say so.
 - Every page now loads its AniList data in your browser: AniList blocks requests from Cloudflare's servers. Title pages no longer appear in the sitemap.
+- On someone's anime or manga list, changing two filters quickly no longer brings back one you just cleared.
 
 ## Nov 19, 2026: first public release
 

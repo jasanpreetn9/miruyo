@@ -153,11 +153,20 @@
 		return url.pathname + url.search;
 	}
 
+	// page.url only moves once a navigation lands, so a second change made
+	// before then (clear the genre, then pick a country) starts from the URL
+	// the first one is replacing and brings back what it removed. Build on the
+	// navigation still on its way instead.
+	let pending: URL | null = null;
+
 	function setParam(key: string, value: string, fallback = '') {
-		const url = new URL(page.url.href);
+		const url = new URL((pending ?? page.url).href);
 		if (!value || value === fallback) url.searchParams.delete(key);
 		else url.searchParams.set(key, value);
-		void goto(url, { replace: true, reset: false });
+		pending = url;
+		void goto(url, { replace: true, reset: false }).finally(() => {
+			if (pending === url) pending = null;
+		});
 	}
 
 	const lists = $derived(
