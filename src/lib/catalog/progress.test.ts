@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { plusOneOutcome, progressWord } from './progress.ts';
+import { newEpisodesFor, plusOneOutcome } from './progress.ts';
 
 describe('plusOneOutcome', () => {
 	it('counts up', () => {
@@ -47,21 +47,21 @@ describe('plusOneOutcome', () => {
 	});
 });
 
-describe('progressWord', () => {
+describe('newEpisodesFor', () => {
 	const airing = { next: { ep: 10, in: '2d' }, status: 'Releasing', total: 24 };
 	const finished = { status: 'Finished', total: 24 };
 
-	it('says what is new while airing', () => {
-		expect(progressWord(airing, 7)).toBe('2 new');
-		expect(progressWord(airing, 9)).toBe('Caught up');
+	it('counts what has aired since your progress', () => {
+		expect(newEpisodesFor(airing, 7)).toBe(2);
+		expect(newEpisodesFor(airing, 9)).toBe(0);
 	});
 
-	it('says what is left once finished', () => {
-		expect(progressWord(finished, 8)).toBe('16 left');
-		expect(progressWord(finished, 24)).toBe('Caught up');
+	it('counts what is left once finished', () => {
+		expect(newEpisodesFor(finished, 8)).toBe(16);
+		expect(newEpisodesFor(finished, 24)).toBe(0);
 	});
 
 	it('says nothing without a schedule', () => {
-		expect(progressWord({ status: 'Releasing', total: null }, 3)).toBeNull();
+		expect(newEpisodesFor({ status: 'Releasing', total: null }, 3)).toBeNull();
 	});
 });

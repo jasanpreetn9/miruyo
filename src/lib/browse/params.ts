@@ -353,8 +353,3 @@ export function isRanked(state: BrowseState): boolean {
 export function withoutFilters(state: BrowseState): BrowseState {
 	return { ...DEFAULT_STATE, q: state.q, sort: state.sort, view: state.view };
 }
-
-/** Clears the fields that don't apply in the other mode (season/year vs. country, formats). */
-export function forMode(state: BrowseState, isAnime: boolean): BrowseState {
-	return parseBrowseParams(toSearchParams(state), isAnime);
-}
