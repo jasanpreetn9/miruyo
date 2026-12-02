@@ -7,7 +7,6 @@ import type {
 	CollectionEntry,
 	DetailMedia,
 	HomeFeedResponse,
-	HomeListResponse,
 	PersonMedia,
 	StaffPerson
 } from './types.ts';
@@ -58,16 +57,6 @@ export function makeEntry(
 	overrides: Partial<Omit<AniListMediaListEntry, 'media'>> = {}
 ): AniListMediaListEntry {
 	return { id: media.id * 10, status: 'CURRENT', progress: 5, updatedAt: 0, media, ...overrides };
-}
-
-export function makeHomeList(
-	continueList: AniListMediaListEntry[] = [],
-	{ anyEntry = continueList.length > 0 }: { anyEntry?: boolean } = {}
-): HomeListResponse {
-	return {
-		continueList: { mediaList: continueList },
-		anyEntry: { mediaList: anyEntry ? [{ id: 1 }] : [] }
-	};
 }
 
 export function makeHomeFeed(
