@@ -52,7 +52,9 @@
 		}).length;
 	});
 	const unit = $derived(isAnime ? 'episode' : 'chapter');
-	const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+	// "series" is its own plural
+	const plural = (n: number, word: string) =>
+		`${n} ${word}${n === 1 || word.endsWith('s') ? '' : 's'}`;
 </script>
 
 <header class="px-4 lg:px-10 xl:px-20">
