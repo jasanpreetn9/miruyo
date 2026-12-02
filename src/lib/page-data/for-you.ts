@@ -13,7 +13,7 @@ import { toTenPoint } from './stats.ts';
 /** Below this many scored titles, picks aren't worth showing. */
 export const MIN_RATINGS = 5;
 /** How many highly rated titles seed the picks each day. */
-export const MAX_SEEDS = 8;
+export const MAX_SEEDS = 24;
 /**
  * What "loved" means (out of 10) until a list has enough scores to judge by
  * its own: below LOVED_FROM_RATINGS scored titles, a seed is rated 7.5 or more.
@@ -38,7 +38,7 @@ const GENRE_SHRINK = 3;
 const GENRE_WEIGHT = 0.1;
 const GENRE_LIMITS = [0.7, 1.4] as const;
 /** How many titles from the other list look for their manga or anime. */
-export const MAX_CROSS_SEEDS = 4;
+export const MAX_CROSS_SEEDS = 8;
 /** A cross seed suggests at most this many of its adaptations (Berserk has seven). */
 const ADAPTATIONS_PER_SEED = 2;
 /**
