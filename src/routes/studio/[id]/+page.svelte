@@ -19,6 +19,7 @@
 	import { PagedResults, type Page } from '#lib/state/paged.svelte.ts';
 	import { Resource } from '#lib/state/resource.svelte.ts';
 	import { session } from '#lib/state/session.svelte.ts';
+	import { sharePage } from '#lib/share.ts';
 	import { studioSort } from './sort.ts';
 
 	// A studio: what it is, then the titles it made, most popular or newest
@@ -138,17 +139,9 @@
 
 	let shareNote = $state('');
 	async function share() {
-		const url = location.href;
-		try {
-			if (navigator.share) await navigator.share({ title: content?.name, url });
-			else {
-				await navigator.clipboard.writeText(url);
-				shareNote = 'Link copied';
-				setTimeout(() => (shareNote = ''), 2000);
-			}
-		} catch {
-			// cancelled, or no clipboard access
-		}
+		if (!(await sharePage(content?.name))) return;
+		shareNote = 'Link copied';
+		setTimeout(() => (shareNote = ''), 2000);
 	}
 
 	function back() {

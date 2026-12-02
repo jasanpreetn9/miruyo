@@ -25,6 +25,7 @@
 	import { minusOne, plusOne } from '#lib/state/list-actions.ts';
 	import { Resource } from '#lib/state/resource.svelte.ts';
 	import { session } from '#lib/state/session.svelte.ts';
+	import { sharePage } from '#lib/share.ts';
 
 	// The title page.
 	// The cover colour owns the page — the banner's duotone, the cover's offset
@@ -145,17 +146,9 @@
 
 	let shareNote = $state('');
 	async function share() {
-		const url = location.href;
-		try {
-			if (navigator.share) await navigator.share({ title: title?.title, url });
-			else {
-				await navigator.clipboard.writeText(url);
-				shareNote = 'Link copied';
-				setTimeout(() => (shareNote = ''), 2000);
-			}
-		} catch {
-			// cancelled, or no clipboard access
-		}
+		if (!(await sharePage(title?.title))) return;
+		shareNote = 'Link copied';
+		setTimeout(() => (shareNote = ''), 2000);
 	}
 
 	function back() {

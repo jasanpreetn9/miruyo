@@ -3,6 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import { cssUrl } from '#lib/anilist/adapt.ts';
 	import type { PersonHeader } from '#lib/page-data/person.ts';
+	import { sharePage } from '#lib/share.ts';
 	import Bio from './Bio.svelte';
 
 	// The top of a staff, character or user page, in the title page's layout:
@@ -41,17 +42,9 @@
 
 	let shareNote = $state('');
 	async function share() {
-		const url = location.href;
-		try {
-			if (navigator.share) await navigator.share({ title: person.name, url });
-			else {
-				await navigator.clipboard.writeText(url);
-				shareNote = 'Link copied';
-				setTimeout(() => (shareNote = ''), 2000);
-			}
-		} catch {
-			// cancelled, or no clipboard access
-		}
+		if (!(await sharePage(person.name))) return;
+		shareNote = 'Link copied';
+		setTimeout(() => (shareNote = ''), 2000);
 	}
 
 	function back() {

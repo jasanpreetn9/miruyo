@@ -11,6 +11,7 @@
 	import { userHeader } from '#lib/page-data/user.ts';
 	import { mediaTypeFor, session } from '#lib/state/session.svelte.ts';
 	import { setUserPage, UserPage } from '#lib/state/user-page.svelte.ts';
+	import { sharePage } from '#lib/share.ts';
 	import type { LayoutProps } from './$types';
 
 	// Someone's page, in the title and staff pages' layout (PersonLayout): the
@@ -91,17 +92,9 @@
 
 	let shareNote = $state('');
 	async function share() {
-		const url = location.href;
-		try {
-			if (navigator.share) await navigator.share({ title: account?.name, url });
-			else {
-				await navigator.clipboard.writeText(url);
-				shareNote = 'Link copied';
-				setTimeout(() => (shareNote = ''), 2000);
-			}
-		} catch {
-			// cancelled, or no clipboard access
-		}
+		if (!(await sharePage(account?.name))) return;
+		shareNote = 'Link copied';
+		setTimeout(() => (shareNote = ''), 2000);
 	}
 </script>
 
