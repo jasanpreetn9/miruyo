@@ -1,8 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
-import { gotoHydrated } from './helpers/hydrated.ts';
+import { desktop, gotoHydrated } from './helpers/hydrated.ts';
 import { mockBrowse, mockLoggedIn } from './helpers/mock-auth.ts';
 
-const desktop = async (page: Page) => page.setViewportSize({ width: 1440, height: 900 });
 const results = (page: Page) => page.getByTestId('browse-results');
 
 test('browse shows live results, and a genre filters them through the URL', async ({ page }) => {
