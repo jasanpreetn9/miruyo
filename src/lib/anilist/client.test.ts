@@ -6,6 +6,7 @@ import {
 	CACHE_TTL,
 	clearCache,
 	fetchCustomLists,
+	fetchHomeFeed,
 	fetchListCollection,
 	fetchUserList,
 	isPrivateUser,
@@ -420,5 +421,41 @@ describe('fetchUserList', () => {
 			jsonResponse({ errors: [{ message: 'Not Found.', status: 404 }], data: null }, 404)
 		);
 		expect(isPrivateUser(await caught(fetchUserList(99, 'ANIME')))).toBe(false);
+	});
+});
+
+describe('fetchHomeFeed', () => {
+	const variables = () => JSON.parse(fetchMock.mock.calls[0][1].body).variables;
+
+	it('asks for this season and the next, rolling Fall into next year’s Winter', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 9, 15)); // mid-October: Fall 2026
+		fetchMock.mockResolvedValue(jsonResponse({ data: {} }));
+		await fetchHomeFeed('ANIME');
+		expect(variables()).toMatchObject({
+			season: 'FALL',
+			seasonYear: 2026,
+			nextSeason: 'WINTER',
+			nextSeasonYear: 2027
+		});
+	});
+
+	it('counts December as Winter of the new year', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 2));
+		fetchMock.mockResolvedValue(jsonResponse({ data: {} }));
+		await fetchHomeFeed('ANIME');
+		expect(variables()).toMatchObject({
+			season: 'WINTER',
+			seasonYear: 2027,
+			nextSeason: 'SPRING',
+			nextSeasonYear: 2027
+		});
+	});
+
+	it('sends no season for manga', async () => {
+		fetchMock.mockResolvedValue(jsonResponse({ data: {} }));
+		await fetchHomeFeed('MANGA');
+		expect(variables()).toMatchObject({ season: null, nextSeason: null });
 	});
 });
