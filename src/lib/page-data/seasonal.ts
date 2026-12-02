@@ -54,7 +54,7 @@ export function seasonOf(date: Date): SeasonRef {
 	return { season: 'FALL', year };
 }
 
-const SEASON_START_MONTH: Record<MediaSeason, number> = {
+export const SEASON_START_MONTH: Record<MediaSeason, number> = {
 	WINTER: 0,
 	SPRING: 3,
 	SUMMER: 6,

@@ -39,6 +39,8 @@ import {
 	VIEWER_COUNTS_QUERY,
 	VIEWER_QUERY
 } from './queries.ts';
+import { shiftSeason } from '#lib/page-data/season-chart.ts';
+import { SEASON_START_MONTH, seasonOf } from '#lib/page-data/seasonal.ts';
 import { RATE_LIMIT_STORAGE_KEY, TOKEN_STORAGE_KEY } from '#lib/storage-keys.ts';
 import { Pacer } from './pacer.ts';
 import type {
@@ -620,26 +622,6 @@ export async function fetchUnreadCount(): Promise<number> {
 	return data.Viewer.unreadNotificationCount;
 }
 
-/** The anime season AniList expects for "popular this season", as of `date`. */
-function currentSeason(date = new Date()): { season: MediaSeason; year: number } {
-	const month = date.getMonth(); // 0-11
-	const year = date.getFullYear();
-	if (month === 11) return { season: 'WINTER', year: year + 1 };
-	if (month <= 1) return { season: 'WINTER', year };
-	if (month <= 4) return { season: 'SPRING', year };
-	if (month <= 7) return { season: 'SUMMER', year };
-	return { season: 'FALL', year };
-}
-
-const SEASON_ORDER: MediaSeason[] = ['WINTER', 'SPRING', 'SUMMER', 'FALL'];
-
-function nextSeason(season: MediaSeason, year: number): { season: MediaSeason; year: number } {
-	const i = SEASON_ORDER.indexOf(season);
-	return i === SEASON_ORDER.length - 1
-		? { season: SEASON_ORDER[0], year: year + 1 }
-		: { season: SEASON_ORDER[i + 1], year };
-}
-
 /** The viewer's in-progress list for Home (Continue + hero). */
 export async function fetchHomeList(userId: number, type: MediaType): Promise<HomeListResponse> {
 	return cachedQuery<HomeListResponse>(HOME_LIST_QUERY, { userId, type, perPage: 10 });
@@ -652,8 +634,8 @@ export async function fetchHomeFeed(type: MediaType): Promise<HomeFeedResponse> 
 	// for manga they fall back to "currently releasing"/"not yet released"
 	// sorted by popularity with no season filter.
 	const isAnime = type === 'ANIME';
-	const current = currentSeason();
-	const next = nextSeason(current.season, current.year);
+	const current = seasonOf(new Date());
+	const next = shiftSeason(current, 1);
 
 	// No isAdult argument — AniList applies the authenticated viewer's own
 	// account setting (Viewer.options.displayAdultContent) to these fields,
@@ -1094,13 +1076,6 @@ export async function fetchActivityHistory(userId: number): Promise<ActivityDay[
 
 /** A guard on paging (a season is ~2 pages of 50; a week of airings ~3). */
 const MAX_SEASON_PAGES = 6;
-
-const SEASON_START_MONTH: Record<MediaSeason, number> = {
-	WINTER: 0,
-	SPRING: 3,
-	SUMMER: 6,
-	FALL: 9
-};
 
 /**
  * A season's chart: everything premiering in it, and the "leftovers" — shows
