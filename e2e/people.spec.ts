@@ -1,8 +1,6 @@
-import { test, expect, type Page } from '@playwright/test';
-import { gotoHydrated } from './helpers/hydrated.ts';
+import { test, expect } from '@playwright/test';
+import { desktop, gotoHydrated } from './helpers/hydrated.ts';
 import { mockDetail, mockLoggedIn, mockPeople } from './helpers/mock-auth.ts';
-
-const desktop = (page: Page) => page.setViewportSize({ width: 1440, height: 900 });
 
 test('a staff page shows who they are, their roles, and loads more', async ({ page }) => {
 	const calls = await mockPeople(page);

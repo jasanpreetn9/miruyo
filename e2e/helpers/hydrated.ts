@@ -9,3 +9,6 @@ export async function gotoHydrated(page: Page, url: string) {
 	await page.goto(url);
 	await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
 }
+
+/** The desktop viewport the specs use. */
+export const desktop = (page: Page) => page.setViewportSize({ width: 1440, height: 900 });
