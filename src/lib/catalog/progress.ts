@@ -47,18 +47,3 @@ export function newEpisodesFor(
 	const aired = airedCount(title);
 	return aired == null ? null : Math.max(0, aired - progress);
 }
-
-/**
- * Where you are, in the words Home, My List and the title page share:
- * "2 new" while it airs, "16 left" once it's finished, "Caught up" when
- * you've seen everything out. Null when the schedule doesn't say.
- */
-export function progressWord(
-	title: Pick<Title, 'next' | 'status' | 'total'>,
-	progress: number
-): string | null {
-	const fresh = newEpisodesFor(title, progress);
-	if (fresh == null) return null;
-	if (fresh === 0) return 'Caught up';
-	return title.next ? `${fresh} new` : `${fresh} left`;
-}

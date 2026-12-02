@@ -4,7 +4,6 @@ import {
 	activePreset,
 	browseTitle,
 	DEFAULT_STATE,
-	forMode,
 	isRanked,
 	parseBrowseParams,
 	toQueryVariables,
@@ -158,7 +157,7 @@ describe('activeFilters', () => {
 	});
 });
 
-describe('withoutFilters / forMode', () => {
+describe('withoutFilters', () => {
 	it('clears filters but keeps search, sort and view', () => {
 		const s = state({ q: 'x', genres: ['Action'], sort: 'score', view: 'list', hideOnList: true });
 		expect(withoutFilters(s)).toEqual(state({ q: 'x', sort: 'score', view: 'list' }));
@@ -166,7 +165,7 @@ describe('withoutFilters / forMode', () => {
 
 	it('drops the other mode’s fields when switching', () => {
 		const anime = state({ season: 'FALL', year: 2026, formats: ['TV'], genres: ['Action'] });
-		expect(forMode(anime, false)).toEqual(state({ genres: ['Action'] }));
+		expect(parseBrowseParams(toSearchParams(anime), false)).toEqual(state({ genres: ['Action'] }));
 	});
 });
 
