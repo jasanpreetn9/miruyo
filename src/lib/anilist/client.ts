@@ -556,6 +556,11 @@ async function withFavouriteTitles<A extends ProfileAccount>(account: A): Promis
 	}
 }
 
+const chunk = <T>(items: T[], size: number): T[][] =>
+	Array.from({ length: Math.ceil(items.length / size) }, (_, i) =>
+		items.slice(i * size, (i + 1) * size)
+	);
+
 /** AniList's recommendations for each seed id, by seed id. */
 export async function fetchRecommendations(
 	seedIds: number[]
@@ -568,8 +573,11 @@ export async function fetchRecommendations(
 			nodes: Array<{ rating: number | null; mediaRecommendation: AniListMedia | null }>;
 		} | null;
 	} | null;
-	const data = await cachedQuery<Record<string, Seed>>(forYouQuery(seedIds));
-	for (const seed of Object.values(data)) {
+	// 8 seeds a request: the size checked against AniList's complexity limit
+	const pages = await Promise.all(
+		chunk(seedIds, 8).map((ids) => cachedQuery<Record<string, Seed>>(forYouQuery(ids)))
+	);
+	for (const seed of pages.flatMap((data) => Object.values(data))) {
 		if (!seed) continue;
 		result.set(
 			seed.id,
@@ -596,8 +604,11 @@ export async function fetchRelations(
 			edges: Array<{ relationType: string | null; node: AniListMedia | null }>;
 		} | null;
 	} | null;
-	const data = await cachedQuery<Record<string, Seed>>(forYouRelationsQuery(seedIds));
-	for (const seed of Object.values(data)) {
+	// 4 seeds a request: the size checked against AniList's complexity limit
+	const pages = await Promise.all(
+		chunk(seedIds, 4).map((ids) => cachedQuery<Record<string, Seed>>(forYouRelationsQuery(ids)))
+	);
+	for (const seed of pages.flatMap((data) => Object.values(data))) {
 		if (!seed) continue;
 		result.set(
 			seed.id,

@@ -79,8 +79,8 @@ describe('pickSeeds', () => {
 	});
 
 	describe('rotating by day', () => {
-		// 30 titles rated 7.5 to 10
-		const many = Array.from({ length: 30 }, (_, i) =>
+		// 60 titles rated 7.5 to 10
+		const many = Array.from({ length: 60 }, (_, i) =>
 			makeCollectionEntry(titled(100 + i, `T${i}`), {
 				status: 'COMPLETED',
 				score: 7.5 + (i % 6) * 0.5
